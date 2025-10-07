@@ -1,0 +1,66 @@
+# Diseño de Arquitectura del Sistema de Nómina
+
+## Metodología de Desarrollo
+Se utilizará una metodología ágil (Scrum), con iteraciones cortas y entregas incrementales. El control de versiones se realizará con Git y GitHub, evidenciando el ciclo de vida del desarrollo.
+
+## Principios y Buenas Prácticas
+- Principios SOLID para la estructura de clases.
+- Código limpio y refactorización continua.
+- Comentarios explicativos en el código.
+- Pruebas unitarias para cada componente.
+
+## Arquitectura Orientada a Objetos
+
+### Diagrama de Clases (Texto)
+- *Empleado (abstracto):*
+  - nombre
+  - id
+  - fecha_ingreso
+  - calcular_salario() (abstracto)
+  - calcular_beneficios() (abstracto)
+  - calcular_deducciones() (abstracto)
+  - calcular_salario_neto()
+
+- *EmpleadoAsalariado (hereda de Empleado):*
+  - salario_mensual
+  - calcular_salario()
+  - calcular_beneficios()
+  - calcular_deducciones()
+
+- *EmpleadoPorHoras (hereda de Empleado):*
+  - tarifa_hora
+  - horas_trabajadas
+  - calcular_salario()
+  - calcular_beneficios()
+  - calcular_deducciones()
+
+- *EmpleadoPorComision (hereda de Empleado):*
+  - salario_base
+  - ventas
+  - porcentaje_comision
+  - calcular_salario()
+  - calcular_beneficios()
+  - calcular_deducciones()
+
+- *EmpleadoTemporal (hereda de Empleado):*
+  - salario_mensual
+  - fecha_fin_contrato
+  - calcular_salario()
+  - calcular_beneficios()
+  - calcular_deducciones()
+
+### Otros Componentes
+- *ValidadorEmpleado:*
+  - Validaciones de reglas de negocio (salario neto, horas, ventas).
+
+- *GestorNomina:*
+  - Procesa la nómina de todos los empleados.
+
+## Pruebas Unitarias
+- Pruebas para cada tipo de empleado y sus reglas.
+
+## Control de Versiones
+- Uso de ramas, commits descriptivos y pull requests en GitHub.
+
+---
+Este diseño permite escalabilidad, mantenibilidad y fácil extensión para nuevos tipos de empleados o reglas de negocio.
